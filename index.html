@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sara</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <h1>Sara</h1>
+      </header>
+
+      <!-- Page 1 -->
+      <section id="page1" class="page active" role="region" aria-label="الصفحة الأولى">
+        <img class="page__image" src="images/hello-kitty-wave.svg" alt="Hello Kitty waving hello" />
+        <div class="page__content">
+          <p>اهلا وسهلا</p>
+          <p>اكيد بتعرفي مين عمل هالموقع.</p>
+          <p>هالموقع انعمل خصيصا الك عشان اعرف الجواب بطريقة حلوة.</p>
+          <p>بصراحة تعبت وانا بفكر شو صار او شو عملت.</p>
+          <p>فقلت اسوي هالصفحة يمكن اعرف الجواب منك.</p>
+          <p>شكرا لأنك كملتي القراءة 💗</p>
+        </div>
+        <div class="page__actions">
+          <button class="page__button page__button--secondary btnBack">رجوع</button>
+          <button class="page__button" id="btnPage1Next">كمّلي للآخر لو سمحتي</button>
+        </div>
+      </section>
+
+      <!-- Page 2 -->
+      <section id="page2" class="page" role="region" aria-label="الصفحة الثانية">
+        <img class="page__image" src="images/hello-kitty-sad.svg" alt="Hello Kitty looking sad" />
+        <div class="page__content">
+          <p>مش عارف ليه بلكتيني او شو صاير.</p>
+          <p>بس للامانة تضايقت شوي.</p>
+          <p>بس بدي اعرف ليه،</p>
+          <p>لاني صرت افكر كثير بالموضوع.</p>
+        </div>
+        <div class="page__actions">
+          <button class="page__button page__button--secondary btnBack">رجوع</button>
+          <button class="page__button" id="btnPage2Next">فقرة الأسئلة</button>
+        </div>
+      </section>
+
+      <!-- Page 3 -->
+      <section id="page3" class="page" role="region" aria-label="الصفحة الثالثة">
+        <img class="page__image" src="images/hello-kitty-sad2.svg" alt="Hello Kitty looking down sadly" />
+        <div class="page__content">
+          <p class="question">زعلانة مني؟</p>
+          <div class="options">
+            <button class="page__button" id="btnAnswerYes">اه كثير</button>
+            <button class="page__button" id="btnAnswerNo">لا مافي</button>
+          </div>
+          <div class="page__actions">
+            <button class="page__button page__button--secondary btnBack">رجوع</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Page 3a: No -->
+      <section id="page3-no" class="page" role="region" aria-label="صفحة الاستجابة لا مافي">
+        <img class="page__image" src="images/hello-kitty-wink.svg" alt="Hello Kitty winking" />
+        <div class="page__content">
+          <p>طيب فكي البلوك عني وبعثي نقطة (.) بس عشان اعرف انو كل شي تمام 🌸</p>
+        </div>
+        <div class="page__actions">
+          <button class="page__button page__button--secondary btnBack">رجوع</button>
+          <button class="page__button" id="btnPage3NoNext">كمّلي</button>
+        </div>
+      </section>
+
+      <!-- Page 4: Yes -->
+      <section id="page4" class="page" role="region" aria-label="صفحة الاستجابة اه كثير">
+        <img class="page__image" src="images/hello-kitty-confused.svg" alt="Hello Kitty confused" />
+        <div class="page__content">
+          <p>ليه زعلانة مني؟</p>
+          <p>سوري اذا زعلتك او عملت اشي ذايقتك.</p>
+          <p>بس احكيلي ليه.</p>
+          <label class="sr-only" for="txtReason">حط إجابتك هون</label>
+          <textarea id="txtReason" placeholder="حط إجابتك هون" rows="4"></textarea>
+        </div>
+        <div class="page__actions">
+          <button class="page__button page__button--secondary btnBack">رجوع</button>
+          <button class="page__button" id="btnSubmitReason">إرسال</button>
+        </div>
+      </section>
+
+      <!-- Final Page -->
+      <section id="pageFinal" class="page" role="region" aria-label="الصفحة النهائية">
+        <img class="page__image" src="images/hello-kitty-sad3.svg" alt="Hello Kitty sad but hopeful" />
+        <div class="page__content">
+          <p>اذا زعلتك او عملت اشي ما عجبك بعتذر.</p>
+          <p>وبتمنى اعرف السبب.</p>
+          <p>فكي البلوك وصارحيني وعرفيني شو صاير.</p>
+          <p class="final-note">💗</p>
+          <p class="hint">البريد الذي سأستقبل عليه الإجابات:</p>
+          <p class="hint"><a id="emailLink" href="https://mail.google.com/mail/?view=cm&fs=1&to=yousefalfarajat@gmail.com" target="_blank" rel="noopener">yousefalfarajat@gmail.com</a></p>
+          <p class="hint">تعِبت وانا بحاول أخلي الإجوبة توصلني على الإيميل وما زبط، فاضغط نسخ وارسال من عندك.</p>
+        </div>
+
+        <div id="finalResponses" class="responses hidden"></div>
+        <p id="finalHint" class="hint">اضغط "نسخ الإجابات" ليُفتح لك رسالة بريد جاهزة للإرسال.</p>
+
+        <div id="sendStatus" class="status" aria-live="polite"></div>
+
+        <div class="page__actions">
+          <button class="page__button" id="btnCopyForManual">انسخ الإجابات وأرسل</button>
+        </div>
+      </section>
+    </div>
+
+    <script src="https://cdn.emailjs.com/dist/email.min.js"></script>
+    <script>
+      // EmailJS: use your User ID (الـ Private Key الذي يعطيك إياه EmailJS)
+      (function () {
+        emailjs.init("yn-muAPmEiOcjN_XLrVjQ");
+      })();
+    </script>
+    <script src="app.js"></script>
+  </body>
+</html>

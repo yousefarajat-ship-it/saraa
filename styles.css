@@ -1,0 +1,229 @@
+/* Basic reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #fff3f6;
+  --card: #ffffff;
+  --text: #2c1b2d;
+  --muted: #6b495e;
+  --primary: #e91e63;
+  --primary-2: #d81b60;
+  --shadow: rgba(0, 0, 0, 0.08);
+  --radius: 18px;
+  --font: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(145deg, #ffdbe2 0%, #ffe8f2 50%, #faf3ff 100%);
+  color: var(--text);
+  font-family: var(--font);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  text-align: right;
+}
+
+.app {
+  width: min(520px, 100%);
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 32px var(--shadow);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+.app__header {
+  padding: 22px 20px 10px;
+  text-align: center;
+  background: linear-gradient(130deg, #ffe0eb, #fff5f8);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.app__header h1 {
+  font-size: 1.8rem;
+  margin-bottom: 4px;
+}
+
+.app__subtitle {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.page {
+  display: none;
+  padding: 22px 20px 32px;
+}
+
+.page.active {
+  display: block;
+}
+
+.page__image {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
+  margin: 0 auto 18px;
+}
+
+.page__content {
+  gap: 14px;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.question {
+  font-size: 1.22rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.options {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.page__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 18px;
+}
+
+.page__button {
+  width: 100%;
+  max-width: 320px;
+  margin: 0;
+  padding: 12px 14px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+  box-shadow: 0 10px 18px rgba(233, 30, 99, 0.25);
+}
+
+.page__button--secondary {
+  background: rgba(255, 255, 255, 0.88);
+  color: var(--text);
+  border: 1px solid rgba(233, 30, 99, 0.32);
+}
+
+.page#page1 .btnBack {
+  visibility: hidden;
+}
+
+.page__button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 22px rgba(233, 30, 99, 0.32);
+}
+
+.page__button:active {
+  transform: translateY(0);
+  box-shadow: 0 8px 14px rgba(233, 30, 99, 0.28);
+}
+
+textarea {
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  resize: vertical;
+  font-size: 0.98rem;
+  outline: none;
+  background: rgba(255, 255, 255, 0.82);
+}
+
+textarea:focus {
+  border-color: rgba(233, 30, 99, 0.65);
+  box-shadow: 0 0 0 3px rgba(233, 30, 99, 0.12);
+}
+
+.responses {
+  padding: 12px;
+  border-radius: 18px;
+  background: rgba(255, 240, 250, 0.8);
+  border: 1px solid rgba(233, 30, 99, 0.2);
+  min-height: 140px;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.responses p {
+  margin: 8px 0;
+}
+
+.hint {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.status {
+  margin-top: 14px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--text);
+}
+
+.status--success {
+  border-color: rgba(0, 128, 0, 0.25);
+  background: rgba(220, 255, 220, 0.7);
+  color: rgb(0, 78, 0);
+}
+
+.status--error {
+  border-color: rgba(255, 0, 0, 0.25);
+  background: rgba(255, 230, 230, 0.8);
+  color: rgb(120, 0, 0);
+}
+
+.final-note {
+  font-size: 1.3rem;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 420px) {
+  .app {
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .app__header {
+    padding: 18px 14px 10px;
+  }
+}
